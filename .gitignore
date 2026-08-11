@@ -1,0 +1,13 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# Build temporanei (dist/*.ocmod.zip e' invece versionato di proposito)
+*.tmp

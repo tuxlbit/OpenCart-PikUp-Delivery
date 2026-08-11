@@ -1,0 +1,89 @@
+{#
+  Ritiro in Sede - OpenCart ITALIA by SOLOSOLUZIONI
+  https://www.opencartitalia.it - https://www.solosoluzioni.it
+#}
+<div id="store-pickup-tpl" class="d-none">
+  <div class="store-pickup-info card border-success mt-2 mb-3">
+    <div class="card-body p-3">
+      <div class="fw-bold text-success mb-2"><i class="fa-solid fa-shop"></i> {{ heading }}</div>
+      {% if store_name %}
+        <div class="fw-bold">{{ store_name|escape('html') }}</div>
+      {% endif %}
+      {% if address %}
+        <div><i class="fa-solid fa-location-dot fa-fw text-muted"></i> {{ address|escape('html') }}{% if country %}, {{ country|escape('html') }}{% endif %}
+          {% if maps %} &nbsp;<a href="{{ maps|escape('html') }}" target="_blank" rel="noopener noreferrer">{{ text_map }}</a>{% endif %}
+        </div>
+      {% endif %}
+      {% if telephone %}
+        <div><i class="fa-solid fa-phone fa-fw text-muted"></i> <a href="tel:{{ telephone|replace({' ': ''})|escape('html') }}">{{ telephone|escape('html') }}</a></div>
+      {% endif %}
+      {% if email %}
+        <div><i class="fa-solid fa-envelope fa-fw text-muted"></i> <a href="mailto:{{ email|escape('html') }}">{{ email|escape('html') }}</a></div>
+      {% endif %}
+      {% if hours %}
+        <div class="mt-2"><i class="fa-solid fa-clock fa-fw text-muted"></i> <span class="fw-bold">{{ text_hours }}</span></div>
+        <table class="table table-sm mb-0 store-pickup-hours">
+          <tbody>
+            {% for row in hours %}
+              <tr{% if row.closed %} class="text-muted"{% endif %}>
+                <td class="py-1 ps-0">{{ row.day }}</td>
+                <td class="py-1 pe-0 text-end">{{ row.time|escape('html') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+      {% if note %}
+        <div class="mt-2 text-muted">{{ note|escape('html')|nl2br }}</div>
+      {% endif %}
+      <div class="mt-2">
+        <span class="badge bg-success">{{ cost }}</span>
+        {% if free_over %}<span class="badge bg-light text-dark border">{{ free_over }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.store-pickup-info { font-size: .9em; }
+.store-pickup-hours td { border-top: 0; border-bottom: 1px dashed rgba(0, 0, 0, .08); }
+.store-pickup-hours tr:last-child td { border-bottom: 0; }
+</style>
+<script type="text/javascript"><!--
+(function () {
+    if (typeof $ === 'undefined') {
+        return;
+    }
+
+    var code = '{{ code|escape('js') }}';
+
+    var inject = function (scope) {
+        var $radio = $(scope).find('input[name="shipping_method"][value="' + code + '"]');
+
+        if (!$radio.length) {
+            return;
+        }
+
+        var $box = $radio.closest('.form-check');
+
+        if (!$box.length) {
+            $box = $radio.parent();
+        }
+
+        if ($box.find('.store-pickup-info').length) {
+            return;
+        }
+
+        $box.append($('#store-pickup-tpl').html());
+    };
+
+    // Finestra di scelta della spedizione del tema di default
+    $(document).on('shown.bs.modal', '#modal-shipping', function () {
+        inject(this);
+    });
+
+    // Temi che stampano i metodi di spedizione direttamente nella pagina
+    $(function () {
+        inject(document);
+    });
+})();
+//--></script>
